@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeCampus — Онлайн‑курсы по программированию</title>
+  <meta name="description" content="Онлайн‑школа программирования: JavaScript, React, Python, алгоритмы. Практика с ментором и реальные проекты." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg: #ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#0f172a; --soft:#f1f5f9; --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; color:var(--ink); background:var(--bg);}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1120px; margin:0 auto; padding:0 16px}
+    .navbar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.8); backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.2px}
+    .brand-badge{display:grid; place-items:center; width:36px; height:36px; border-radius:14px; background:var(--brand); color:#fff}
+    .nav-links{display:none; gap:24px; font-size:14px}
+    .actions{display:flex; gap:8px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:16px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:600}
+    .btn.primary{background:var(--brand); color:#fff; border-color:var(--brand)}
+    .btn.ghost{background:transparent}
+
+    /* HERO */
+    .hero{position:relative; overflow:hidden}
+    .hero::before{content:""; position:absolute; inset:-10% -20% auto -20%; height:360px; background:radial-gradient(60% 60% at 50% 0%, #bfdbfe66, transparent 60%);}
+    .hero-grid{display:grid; grid-template-columns:1fr; gap:24px; padding:64px 0}
+    .eyebrow{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#64748b; margin-bottom:8px}
+    .h1{font-size:40px; line-height:1.15; font-weight:800; letter-spacing:-.02em}
+    .lead{color:var(--muted); margin-top:12px}
+    .hero-meta{display:flex; flex-wrap:wrap; gap:16px; color:#64748b; margin-top:16px; font-size:14px}
+    .code-card{position:relative; border:1px solid var(--line); background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    .code-card .header{padding:18px 18px 0; font-weight:700}
+    .code-card pre{margin:12px 18px 18px; background:#0b1220; color:#d1e0ff; padding:16px; border-radius:12px; overflow:auto}
+
+    /* SECTIONS */
+    section{padding:24px 0}
+    .section-title{font-size:28px; font-weight:800; letter-spacing:-.02em}
+    .grid-4{display:grid; grid-template-columns:1fr; gap:16px}
+    .grid-3{display:grid; grid-template-columns:1fr; gap:16px}
+    .grid-2{display:grid; grid-template-columns:1fr; gap:16px}
+    .card{border:1px solid var(--line); background:var(--card); border-radius:18px; padding:16px}
+    .card h3{margin:6px 0 8px; font-size:18px}
+    .muted{color:var(--muted); font-size:14px}
+    .badge{display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:#eef2f7; color:#475569; margin-right:6px}
+
+    /* PRICING */
+    .price{font-size:28px; font-weight:800}
+    .price small{font-size:14px; font-weight:500; color:#64748b}
+    .card.highlight{border:2px solid var(--brand)}
+    .ul{list-style:none; padding:0; margin:12px 0; color:var(--muted); font-size:14px}
+    .ul li{display:flex; gap:8px; align-items:baseline; margin:8px 0}
+
+    /* CTA */
+    .cta{display:grid; grid-template-columns:1fr; gap:16px; align-items:center}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--line); padding:24px 0; color:#64748b; font-size:14px}
+
+    /* RESPONSIVE */
+    @media (min-width: 640px){
+      .nav-links{display:flex}
+      .hero-grid{grid-template-columns:1fr 1fr; align-items:center}
+      .grid-4{grid-template-columns:repeat(4, 1fr)}
+      .grid-3{grid-template-columns:repeat(3, 1fr)}
+      .grid-2{grid-template-columns:repeat(2, 1fr)}
+      .cta{grid-template-columns:1.2fr .8fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">{ }</div>
+        <span>CodeCampus</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#courses">Курсы</a>
+        <a href="#features">Преимущества</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <a class="btn ghost" href="#login">Войти</a>
+        <a class="btn primary" href="#signup">Присоединиться</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">онлайн‑школа программирования</div>
+        <h1 class="h1">Прокачай навыки и собери портфолио из реальных проектов</h1>
+        <p class="lead">Короткие спринты, живая практика и поддержка менторов — чтобы быстро перейти от теории к результатам.</p>
+        <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap">
+          <a class="btn primary" href="#try">Попробовать бесплатно</a>
+          <a class="btn" href="#how">Как это работает</a>
+        </div>
+        <div class="hero-meta">
+          <div>⭐ 4.9/5</div>
+          <div>👥 12 000+ студентов</div>
+          <div>▶️ Практические проекты</div>
+        </div>
+      </div>
+      <div>
+        <div class="code-card">
+          <div class="header">Демо‑урок: React за 10 минут</div>
+          <pre><code>function Hello({ name }) {
+  return &lt;h1&gt;Привет, {name}! 👋&lt;/h1&gt;
+}
+
+export default function App() {
+  return &lt;Hello name="Мир" /&gt;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Почему у нас получается</h2>
+      <div class="grid-4" style="margin-top:16px">
+        <div class="card">
+          <div class="badge" aria-hidden="true">🚀</div>
+          <h3>Практика с первого дня</h3>
+          <p class="muted">Каждый модуль сопровождается задачами и мини‑проектами.</p>
+        </div>
+        <div class="card">
+          <div class="badge" aria-hidden="true">👥</div>
+          <h3>Менторы‑практики</h3>
+          <p class="muted">Поддержка в чате и еженедельные разборы.</p>
+        </div>
+        <div class="card">
+          <div class="badge" aria-hidden="true">🏆</div>
+          <h3>Карьерный трек</h3>
+          <p class="muted">Подготовка резюме и тренировка собеседований.</p>
+        </div>
+        <div class="card">
+          <div class="badge" aria-hidden="true">🛡️</div>
+          <h3>Гарантия возврата</h3>
+          <p class="muted">7 дней на тест без риска — не зашло, вернём оплату.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="container">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
+        <h2 class="section-title">Популярные курсы</h2>
+        <a class="btn" href="#all-courses">Смотреть всё</a>
+      </div>
+      <div class="grid-4" style="margin-top:16px">
+        <div class="card">
+          <h3>JavaScript с нуля</h3>
+          <div><span class="badge">Новичок</span><span class="badge">6 недель</span></div>
+          <p class="muted">Базовый синтаксис, функции, DOM и асинхронность.</p>
+          <a class="btn primary" style="width:100%; margin-top:8px" href="#">Подробнее</a>
+        </div>
+        <div class="card">
+          <h3>React + TypeScript</h3>
+          <div><span class="badge">Средний</span><span class="badge">8 недель</span></div>
+          <p class="muted">Современные интерфейсы, хуки, управление состоянием.</p>
+          <a class="btn primary" style="width:100%; margin-top:8px" href="#">Подробнее</a>
+        </div>
+        <div class="card">
+          <h3>Python для анализа данных</h3>
+          <div><span class="badge">Новичок/Средний</span><span class="badge">7 недель</span></div>
+          <p class="muted">Pandas, визуализация, основы ML для практики.</p>
+          <a class="btn primary" style="width:100%; margin-top:8px" href="#">Подробнее</a>
+        </div>
+        <div class="card">
+          <h3>Алгоритмы и структуры данных</h3>
+          <div><span class="badge">Продвинутый</span><span class="badge">6 недель</span></div>
+          <p class="muted">Оптимальные решения, собеседования и практика задач.</p>
+          <a class="btn primary" style="width:100%; margin-top:8px" href="#">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS + STATS -->
+  <section>
+    <div class="container grid-3">
+      <div class="card" style="grid-column:span 2">
+        <h3 style="font-size:22px; margin:6px 0 12px">Отзывы студентов</h3>
+        <blockquote class="card" style="background:var(--soft)">«Нашёл первую работу уже через 2 месяца. Проекты в портфолио решили всё!»<div class="muted" style="margin-top:6px">— Марк, Junior Frontend</div></blockquote>
+        <blockquote class="card" style="background:var(--soft)">"Отличная поддержка менторов. Курс по Python — топ!"<div class="muted" style="margin-top:6px">— Алина, Data Analyst</div></blockquote>
+      </div>
+      <div class="card">
+        <h3 style="font-size:22px; margin:6px 0 12px">Достижения</h3>
+        <ul class="ul">
+          <li>🏆 250+ трудоустроенных выпускников</li>
+          <li>⭐ Средняя оценка 4.9/5</li>
+          <li>✅ 90% доходит до финиша</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Тарифы</h2>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <h3>Старт</h3>
+          <div class="price">₴1 990 <small>/ курс</small></div>
+          <ul class="ul">
+            <li>Доступ к видеоурокам</li>
+            <li>Домашние задания</li>
+            <li>Сертификат об окончании</li>
+          </ul>
+          <a class="btn primary" style="width:100%" href="#">Начать</a>
+        </div>
+        <div class="card highlight">
+          <h3>Про <span class="badge">рекомендуем</span></h3>
+          <div class="price">₴3 990 <small>/ курс</small></div>
+          <ul class="ul">
+            <li>Всё из Старт</li>
+            <li>Живые созвоны с ментором</li>
+            <li>Код‑ревью</li>
+            <li>Карьерная поддержка</li>
+          </ul>
+          <a class="btn primary" style="width:100%" href="#">Записаться</a>
+        </div>
+        <div class="card">
+          <h3>Команда</h3>
+          <div class="price">₴9 900 <small>/ курс</small></div>
+          <ul class="ul">
+            <li>Лицензии для команды</li>
+            <li>Отчёты по прогрессу</li>
+            <li>Персональная программа</li>
+          </ul>
+          <a class="btn primary" style="width:100%" href="#">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container grid-2">
+      <div class="card">
+        <h3>Подойдёт ли курс новичку?</h3>
+        <p class="muted">Да, у нас подробные разборы и поддержка. Нужен только базовый компьютер и желание учиться.</p>
+      </div>
+      <div class="card">
+        <h3>Есть ли рассрочка?</h3>
+        <p class="muted">Да, доступна помесячная оплата. Напишите в поддержку — подберём удобный вариант.</p>
+      </div>
+      <div class="card">
+        <h3>Как проходят занятия?</h3>
+        <p class="muted">Короткие видео, практические задания и еженедельные созвоны с ментором. Главное — практика.</p>
+      </div>
+      <div class="card">
+        <h3>Будут ли проекты в портфолио?</h3>
+        <p class="muted">Да, на каждом курсе вы создадите 2–3 мини‑проекта, которые добавите в своё портфолио.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="card cta">
+        <div>
+          <h3 style="font-size:22px; margin:0">Готов начать?</h3>
+          <p class="muted">Создайте аккаунт за 30 секунд и получите доступ к первому модулю бесплатно.</p>
+        </div>
+        <div style="display:flex; justify-content:flex-end">
+          <a class="btn primary" href="#signup">Зарегистрироваться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:grid; gap:12px; grid-template-columns:1fr; align-items:center">
+      <div>© <span id="y"></span> CodeCampus. Все права защищены.</div>
+      <div style="text-align:left">Сделано с любовью к коду 💙</div>
+    </div>
+    <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
